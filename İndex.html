@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hepinizin Amk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Press+Start+2P&display=swap');
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #2b0000, #0a001f);
+        color: #ff3366;
+        font-family: 'Press Start 2P', cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(circle, rgba(255, 50, 100, 0.15) 0%, transparent 70%);
+        animation: pulse 8s infinite;
+        z-index: 0;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 1;
+        max-width: 95vw;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+        margin-bottom: 35px;
+        text-shadow: 0 0 20px #ff3366,
+                     0 0 40px #ff00aa,
+                     0 0 60px #990033;
+        letter-spacing: 4px;
+        animation: bloodglow 1.8s infinite alternate;
+    }
+
+    button {
+        padding: 22px 55px;
+        font-size: 1.5rem;
+        font-family: 'Press Start 2P', cursive;
+        background: #220011;
+        color: #ff3366;
+        border: 4px solid #ff3366;
+        cursor: pointer;
+        transition: all 0.4s;
+        text-shadow: 0 0 15px #ff3366;
+        box-shadow: 0 0 35px #ff3366;
+        position: relative;
+        overflow: hidden;
+    }
+
+    button:hover {
+        background: #ff3366;
+        color: #000;
+        box-shadow: 0 0 60px #ff3366;
+        transform: scale(1.08);
+    }
+
+    pre {
+        margin-top: 40px;
+        font-size: 1.05rem;
+        line-height: 1.65;
+        text-align: left;
+        background: rgba(10, 0, 15, 0.85);
+        padding: 25px;
+        border: 3px solid #ff3366;
+        box-shadow: 0 0 40px rgba(255, 51, 102, 0.6);
+        white-space: pre-wrap;
+        max-height: 58vh;
+        overflow-y: auto;
+        color: #ff99aa;
+    }
+
+    @keyframes bloodglow {
+        from { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff00aa; }
+        to { text-shadow: 0 0 30px #ff3366, 0 0 60px #ff00aa, 0 0 80px #990033; }
+    }
+
+    @keyframes pulse {
+        0% { opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { opacity: 0.6; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>HEPINİZİN AMK</h1>
+    <button onclick="yaz()">BAŞLA 🔥</button>
+    <pre id="sonuc"></pre>
+</div>
+
+<script>
+function playSound() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const noise = ctx.createBufferSource();
+        const buffer = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        
+        for (let i = 0; i < buffer.length; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
+        
+        noise.buffer = buffer;
+        
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 800;
+        
+        const gain = ctx.createGain();
+        gain.gain.value = 0.6;
+        gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+        
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        
+        noise.start();
+    } catch(e) {}
+}
+
+const text = `Fuck all of you
+Jódanse todos
+Allez tous vous faire foutre
+Fickt euch alle
+Vaffanculo a tutti voi
+Идите все нахуй
+اللعنة عليكم جميعا
+Fodam-se todos
+Fuck jullie allemaal
+Fan ta er alla
+Pierdolcie się wszyscy
+Γαμήστε όλοι σας
+お前ら全員くたばれ
+니들 다 좆까
+你们全都去死
+तुम सबकी माँ चोदू
+کیر تو کون همه تون
+Amk hepsî
+Hamınızın amına qoyum
+Ідіть усі нахуй
+Duceți-vă dracului toți
+Baszódjatok meg mind
+Vyjebte se všichni
+Choďte všetci do piče
+Ебати се всички
+Јебите се сви
+Shko ni të gjithë në pidh
+Faen ta dere alle
+Fuck jer alle
+Vittu te kaikki
+Persetan kalian semua
+Fuck korang semua
+Địt mẹ tất cả chúng mày
+แม่งทั้งหมด
+Putang ina niyo lahat
+Fuck nonke
+Fok julle almal
+תזדיינו כולכם
+Ձեր մայրերին եմ ծեծում
+ყველას დედას ებუ
+კუპილა თქვენ ყველას
+... (devamı aynı)`;
+
+function yaz() {
+    playSound();
+    
+    const el = document.getElementById("sonuc");
+    el.innerText = "";
+    
+    let i = 0;
+    const speed = 7;
+
+    function yazdir() {
+        if (i < text.length) {
+            el.innerText += text[i];
+            i++;
+            setTimeout(yazdir, speed);
+        }
+    }
+    
+    yazdir();
+}
+</script>
+
+</body>
+</html>
